@@ -43,3 +43,4 @@ dist/
 build/
 *.log
 logs/
+backend/data/
