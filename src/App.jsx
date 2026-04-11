@@ -1,8 +1,6 @@
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import Home    from './pages/Home'
 import Predict from './pages/Predict'
-import Train   from './pages/Train'
-import About   from './pages/About'
 import './App.css'
 
 export default function App() {
@@ -14,8 +12,6 @@ export default function App() {
           <Routes>
             <Route path="/"        element={<Home />} />
             <Route path="/predict" element={<Predict />} />
-            <Route path="/train"   element={<Train />} />
-            <Route path="/about"   element={<About />} />
           </Routes>
         </main>
       </div>
@@ -25,16 +21,17 @@ export default function App() {
 
 function Sidebar() {
   const links = [
-    { to: '/',        label: 'Dashboard', icon: '⬡' },
-    { to: '/predict', label: 'Predict',   icon: '◎' },
-    { to: '/train',   label: 'Train',     icon: '▲' },
-    { to: '/about',   label: 'About',     icon: '◇' },
+    { to: '/',        label: 'Dashboard', icon: '▦' },
+    { to: '/predict', label: 'Predict',   icon: '◉' },
   ]
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
-        <span className="brand-icon">✦</span>
-        <span className="brand-text">LungAI</span>
+        <div className="brand-icon">🫁</div>
+        <div>
+          <div className="brand-text">LungAI</div>
+          <div className="brand-sub">Detection System</div>
+        </div>
       </div>
       <nav className="sidebar-nav">
         {links.map(l => (
@@ -45,9 +42,15 @@ function Sidebar() {
           </NavLink>
         ))}
       </nav>
+      <div className="sidebar-divider" />
       <div className="sidebar-footer">
-        <span className="status-dot" />
-        <span className="status-text">API Online</span>
+        <div className="status-row">
+          <span className="status-dot" />
+          <div>
+            <div className="status-label">System Online</div>
+            <div className="status-value">All Services Active</div>
+          </div>
+        </div>
       </div>
     </aside>
   )
